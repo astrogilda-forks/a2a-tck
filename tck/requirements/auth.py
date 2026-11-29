@@ -15,7 +15,6 @@ from tck.requirements.tags import (
     AUTH,
     AUTHORIZATION,
     IN_TASK,
-    NOT_AUTOMATABLE,
     SCOPE,
     SECURITY,
     SERVER,
