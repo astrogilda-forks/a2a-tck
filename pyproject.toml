@@ -32,6 +32,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Decides AUTH-TLS-001/002, AUTH-SERVER-001 (transport posture) and CARD-SIGN-001..004 (signatures over
+# the served card bytes), which were tagged not-automatable. Pinned: the CI below runs this exact release.
+security = ["agent-evidence-a2a==0.1.0"]
 dev = [
     "ruff>=0.3",
     "mypy>=1.8",

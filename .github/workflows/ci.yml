@@ -14,5 +14,9 @@ jobs:
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
         with:
           enable-cache: true
-      - run: uv sync --extra dev
+      - run: uv sync --extra dev --extra security
+      # The pinned package scores itself on its shipped corpora (57 a2a-jcs-v01 vectors, 43 signed
+      # cards): a release that disagrees with its own vectors fails here.
+      - run: uv run agent-evidence-a2a canonicaliser
+      - run: uv run agent-evidence-a2a corpus
       - run: make lint unit-test

@@ -74,6 +74,25 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         help="Specification release for the HTTP+JSON media-type check (default: 1.0.1).",
     )
     group.addoption(
+        "--probe-transport",
+        dest="probe_transport",
+        action="store_true",
+        default=False,
+        help=(
+            "Open one TLS session per http(s) interface URL on the agent card (loopback and private addresses "
+            "included) and judge AUTH-TLS-001, AUTH-TLS-002 and AUTH-SERVER-001. Needs the security extra."
+        ),
+    )
+    group.addoption(
+        "--card-trust",
+        dest="card_trust",
+        default=None,
+        help=(
+            "Path to a trust store (JSON, pinned keys by kid). With it, CARD-SIGN-001..004 are verified over the "
+            "served agent card bytes. Needs the security extra."
+        ),
+    )
+    group.addoption(
         "--webhook-host",
         dest="webhook_host",
         default="localhost",

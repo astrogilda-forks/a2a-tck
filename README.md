@@ -68,6 +68,21 @@ check; it does not select a different specification for the rest of the TCK.
 ./run_tck.py --sut-host http://localhost:9999 -- -x --pdb
 ```
 
+### Transport posture and card signatures
+
+AUTH-TLS-001, AUTH-TLS-002, AUTH-SERVER-001 and CARD-SIGN-001..004 are decided by the
+[`agent-evidence-a2a`](https://pypi.org/project/agent-evidence-a2a/) package, pinned in the `security`
+extra (`uv sync --extra security`). Both groups are opt-in and are recorded as skipped, with the reason,
+when their flag is absent:
+
+```bash
+# One TLS session per http(s) interface URL on the agent card (loopback and private addresses included)
+./run_tck.py --sut-host https://agent.example -- --probe-transport
+
+# Verify the served card's signatures against pinned keys (trust-store JSON, keys by kid)
+./run_tck.py --sut-host https://agent.example -- --card-trust trust.json
+```
+
 ## Compatibility Levels
 
 Tests are organized by [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) requirement levels:
@@ -110,7 +125,7 @@ Reports are always generated in the `reports/` directory after every run:
 | JUnit XML | `reports/junitreport.xml` | JUnit XML for CI integration |
 
 Scores describe **automated checks**. Requirements tagged `not-automatable`
-(such as signed-card verification and client tenant propagation) appear as
+(such as client tenant propagation) appear as
 `MANUAL`, with a pending-verification list in console, HTML and JSON reports.
 They are excluded from automated percentages and never count as passes.
 `NOT TESTED` automated requirements still lower the score, including when the
